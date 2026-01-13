@@ -1,0 +1,280 @@
+:root {
+    --primary-color: #2ecc71; /* Hijau Nutrisi */
+    --secondary-color: #27ae60;
+    --bg-color: #f4f7f6;
+    --text-color: #333;
+    --card-bg: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+    padding-bottom: 100px; /* Ruang agar tidak tertutup tombol bawah */
+}
+
+header h1 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Search Box Styles */
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search-box input:focus {
+    border-color: var(--primary-color);
+}
+
+.search-box button {
+    padding: 12px 25px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background-color: var(--secondary-color);
+}
+
+/* Result Card Styles */
+.food-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.food-card h2 {
+    margin-bottom: 15px;
+    text-transform: capitalize;
+}
+
+.calories-badge {
+    background-color: #fef9e7;
+    color: #f39c12;
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 25px;
+    border: 1px solid #f39c12;
+}
+
+.calories-badge small {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #888;
+    margin-top: 5px;
+}
+
+.macros {
+    display: flex;
+    justify-content: space-around;
+    gap: 10px;
+}
+
+.macro-item {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.macro-item .label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+    color: #555;
+}
+
+.macro-item .value {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Macro Colors */
+.carbs { background-color: #e3f2fd; color: #1976d2; }
+.protein { background-color: #e8f5e9; color: #388e3c; }
+.fat { background-color: #ffebee; color: #d32f2f; }
+
+.error-message {
+    color: #c0392b;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================= */
+/* STYLE TAMBAHAN: TOMBOL & KALKULATOR       */
+/* ========================================= */
+
+/* --- FLOATING ACTION BUTTONS --- */
+.floating-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.fab-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fab-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.word-btn {
+    background-color: #2b579a; /* Warna Biru Word */
+}
+
+.calc-toggle-btn {
+    background-color: #f39c12; /* Warna Oranye Kalkulator */
+}
+
+/* --- CALCULATOR POPUP --- */
+.calculator-popup {
+    position: fixed;
+    bottom: 110px; /* Di atas tombol bulat */
+    right: 30px;
+    width: 280px;
+    background-color: #333;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 999;
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.calc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.close-calc {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.close-calc:hover { color: white; }
+
+.calc-display input {
+    width: 100%;
+    height: 50px;
+    background-color: #eee;
+    border: none;
+    border-radius: 8px;
+    text-align: right;
+    padding: 10px;
+    font-size: 24px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.calc-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-keys button {
+    padding: 15px;
+    border-radius: 50%;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background-color: #555;
+    color: white;
+    transition: 0.2s;
+}
+
+.calc-keys button:hover { background-color: #777; }
+
+.calc-keys .key-op { background-color: #f39c12; color: white; }
+.calc-keys .key-op:hover { background-color: #e67e22; }
+
+.calc-keys .key-clear { background-color: #c0392b; color: white; }
+.calc-keys .key-clear:hover { background-color: #a93226; }
+
+.calc-keys .key-equal { 
+    grid-row: span 2; 
+    border-radius: 10px; 
+    background-color: #2ecc71; 
+    height: 100%;
+}
+.calc-keys .key-zero { grid-column: span 2; border-radius: 10px; }

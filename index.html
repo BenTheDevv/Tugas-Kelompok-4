@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CekGizi - Cek Gizi Makanan & Kalkulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-carrot"></i> CekGizi</h1>
+            <p>Ketahui apa yang Anda makan hari ini.</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Cari makanan (misal: Apel, Nasi Goreng)...">
+            <button onclick="searchFood()">Cari</button>
+        </div>
+
+        <div id="resultContainer" class="result-container" style="display: none;">
+            <div class="food-card">
+                <h2 id="foodName">Nama Makanan</h2>
+                <div class="calories-badge">
+                    <span id="foodCalories">0</span> kkal
+                    <small>per 100g</small>
+                </div>
+
+                <div class="macros">
+                    <div class="macro-item carbs">
+                        <span class="label">Karbo</span>
+                        <span class="value" id="foodCarbs">0g</span>
+                    </div>
+                    <div class="macro-item protein">
+                        <span class="label">Protein</span>
+                        <span class="value" id="foodProtein">0g</span>
+                    </div>
+                    <div class="macro-item fat">
+                        <span class="label">Lemak</span>
+                        <span class="value" id="foodFat">0g</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="errorMessage" class="error-message" style="display: none;">
+            Makanan tidak ditemukan. Coba kata kunci lain.
+        </div>
+    </div>
+
+    <div class="floating-container">
+        <button class="fab-btn word-btn" onclick="openWordDocument()" title="Buka Dokumen">
+            <i class="fas fa-file-word"></i>
+        </button>
+        
+        <button class="fab-btn calc-toggle-btn" onclick="toggleCalculator()" title="Buka Kalkulator">
+            <i class="fas fa-calculator"></i>
+        </button>
+    </div>
+
+    <div id="calculatorPopup" class="calculator-popup" style="display: none;">
+        <div class="calc-header">
+            <span>Kalkulator</span>
+            <button onclick="toggleCalculator()" class="close-calc"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="calc-display">
+            <input type="text" id="calcScreen" value="" disabled>
+        </div>
+        <div class="calc-keys">
+            <button onclick="calcClear()" class="key-clear">C</button>
+            <button onclick="calcAppend('/')" class="key-op">&divide;</button>
+            <button onclick="calcAppend('*')" class="key-op">&times;</button>
+            <button onclick="calcDelete()" class="key-op"><i class="fas fa-backspace"></i></button>
+
+            <button onclick="calcAppend('7')">7</button>
+            <button onclick="calcAppend('8')">8</button>
+            <button onclick="calcAppend('9')">9</button>
+            <button onclick="calcAppend('-')" class="key-op">-</button>
+
+            <button onclick="calcAppend('4')">4</button>
+            <button onclick="calcAppend('5')">5</button>
+            <button onclick="calcAppend('6')">6</button>
+            <button onclick="calcAppend('+')" class="key-op">+</button>
+
+            <button onclick="calcAppend('1')">1</button>
+            <button onclick="calcAppend('2')">2</button>
+            <button onclick="calcAppend('3')">3</button>
+            <button onclick="calcResult()" class="key-equal">=</button>
+            
+            <button onclick="calcAppend('0')" class="key-zero">0</button>
+            <button onclick="calcAppend('.')">.</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
